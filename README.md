@@ -14,7 +14,7 @@ CM2604 Machine Learning coursework (Part 01). This project predicts whether a te
 
 ## Notebook 01: corpus preparation and EDA
 
-Data quality checks (including the blank `TotalCharges` values), class balance, distributions of the numeric features, churn rate by category and by tenure band, and a correlation matrix. It ends by saving the cleaned dataset.
+Data quality checks (including the blank `TotalCharges` values), class balance, distributions of the numeric features, churn rate by category and by tenure band, a correlation matrix, and the printed figures behind each insight. Three engineered features (`NumServices`, `AvgMonthlySpend`, `AutoPay`) are created and the cleaned dataset is saved.
 
 ## Notebook 02: modelling and evaluation
 
@@ -22,15 +22,16 @@ Data quality checks (including the blank `TotalCharges` values), class balance, 
 2. **Models:** K-Nearest Neighbours, Logistic Regression and Random Forest, each under two settings:
    - **A:** default hyperparameters
    - **B:** tuned with `GridSearchCV` (stratified 5-fold CV, F1 scoring)
-3. **Evaluation:** accuracy, precision, recall, F1 and ROC-AUC on the test set, plus confusion matrices, ROC curves, feature importances and a with/without PCA comparison.
+3. **Evaluation:** accuracy, precision, recall, F1 and ROC-AUC on the test set, plus confusion matrices, ROC curves and feature importances.
+4. **Further analysis:** with/without PCA, engineered-feature and no-`TotalCharges` ablations, and alternative fills for the blank `TotalCharges`; training vs cross-validated vs test F1; bootstrap intervals and 10 repeated random splits; threshold analysis; precision-recall and cost-based evaluation; SMOTE vs class weights; and error rates by gender and senior-citizen status, with and without those inputs.
 
 ### Results (test set, tuned models)
 
 | Model | Recall | F1 | ROC-AUC |
 |---|---|---|---|
-| KNN | 0.575 | 0.588 | 0.832 |
+| KNN | 0.586 | 0.589 | 0.833 |
 | Logistic Regression | 0.778 | 0.615 | 0.837 |
-| Random Forest | 0.773 | 0.640 | 0.845 |
+| Random Forest | 0.783 | 0.635 | 0.846 |
 
 ## How to run
 

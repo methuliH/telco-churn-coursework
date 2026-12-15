@@ -4,3 +4,4 @@ matplotlib
 seaborn
 scikit-learn>=1.8
 jupyter
+imbalanced-learn
