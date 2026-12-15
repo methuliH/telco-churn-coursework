@@ -2,23 +2,29 @@
 
 CM2604 Machine Learning coursework (Part 01). This project predicts whether a telecom customer will churn, treating it as a binary classification problem on the [Telco Customer Churn dataset](https://www.kaggle.com/datasets/blastchar/telco-customer-churn).
 
-## Contents
+## Repository structure
 
 | Path | Description |
 |---|---|
-| `data/WA_Fn-UseC_-Telco-Customer-Churn.csv` | The dataset (7,043 customers, 21 columns) |
-| `notebooks/Task_01.ipynb` | Full analysis: exploratory data analysis (sections 1–9) and classification models (sections 10–19) |
+| `data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv` | The original dataset (7,043 customers, 21 columns) |
+| `data/processed/telco_churn_clean.csv` | Cleaned dataset written by notebook 01 and read by notebook 02 |
+| `notebooks/01_corpus_preparation_eda.ipynb` | Task 1: data quality checks, cleaning and exploratory data analysis |
+| `notebooks/02_modelling_evaluation.ipynb` | Task 2: preprocessing, KNN / Logistic Regression / Random Forest, tuning and evaluation |
+| `requirements.txt` | Python packages used |
 
-## What the notebook does
+## Notebook 01: corpus preparation and EDA
 
-1. **Exploratory data analysis:** data quality checks (including the blank `TotalCharges` values), class balance, distributions of the numeric features, churn rate by category and by tenure band, and a correlation matrix.
-2. **Preprocessing:** one-hot encoding, standardisation and a stratified 80/20 split, all inside a scikit-learn `Pipeline`.
-3. **Models:** K-Nearest Neighbours, Logistic Regression and Random Forest, each under two settings:
+Data quality checks (including the blank `TotalCharges` values), class balance, distributions of the numeric features, churn rate by category and by tenure band, and a correlation matrix. It ends by saving the cleaned dataset.
+
+## Notebook 02: modelling and evaluation
+
+1. **Preprocessing:** one-hot encoding, standardisation and a stratified 80/20 split, all inside a scikit-learn `Pipeline`.
+2. **Models:** K-Nearest Neighbours, Logistic Regression and Random Forest, each under two settings:
    - **A:** default hyperparameters
    - **B:** tuned with `GridSearchCV` (stratified 5-fold CV, F1 scoring)
-4. **Evaluation:** accuracy, precision, recall, F1 and ROC-AUC on the test set, plus confusion matrices, ROC curves and feature importances.
+3. **Evaluation:** accuracy, precision, recall, F1 and ROC-AUC on the test set, plus confusion matrices, ROC curves, feature importances and a with/without PCA comparison.
 
-## Results (test set, tuned models)
+### Results (test set, tuned models)
 
 | Model | Recall | F1 | ROC-AUC |
 |---|---|---|---|
@@ -29,8 +35,8 @@ CM2604 Machine Learning coursework (Part 01). This project predicts whether a te
 ## How to run
 
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn jupyter
-jupyter notebook notebooks/Task_01.ipynb
+pip install -r requirements.txt
+jupyter notebook
 ```
 
-The notebook loads the dataset from this repository's raw GitHub URL, so it also runs in Google Colab with no setup. All random seeds are fixed (`RANDOM_STATE = 42`), so re-running it gives the same results.
+Run `notebooks/01_corpus_preparation_eda.ipynb` first, then `notebooks/02_modelling_evaluation.ipynb`. Each notebook uses the local files when the repository is cloned and otherwise downloads them from GitHub, so they also run in Google Colab with no setup. All random seeds are fixed (`RANDOM_STATE = 42`), so re-running gives the same results.
